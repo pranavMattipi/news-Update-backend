@@ -212,6 +212,11 @@ app.get("/api/news/:country", async (req, res) => {
   }
 });
 
+// Root route for Vercel
+app.get("/", (req, res) => {
+  res.send("GlobeNews API Backend is running. Access /api/health for status.");
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
@@ -220,3 +225,6 @@ app.get("/api/health", (req, res) => {
 app.listen(PORT, () => {
   console.log(`🌍 News API server running on http://localhost:${PORT}`);
 });
+
+// Export the Express API
+module.exports = app;
